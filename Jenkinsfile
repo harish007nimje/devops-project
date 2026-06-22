@@ -3,24 +3,29 @@ pipeline {
 
     environment {
         IMAGE_NAME = "harishnimje/devops-project"
-        IMAGE_TAG  = "${BUILD_NUMBER}"
+        IMAGE_TAG  = "${BUILD_NUMBER}
+        IMAGE_TAG = "${BUILD_NUMBER}"
     }
 
     stages {
 
-        stage('Git Checkout') {
+        stage('Git Checkout')
+        stage('Checkout') {
             steps {
                 git 'https://github.com/harish007nimje/devops-project.git'
             }
         }
 
         stage('Build Docker Image') {
+        stage('Build Image') {
             steps {
                 sh 'docker build -t $IMAGE_NAME:$IMAGE_TAG .'
             }
         }
 
+
         stage('Push Docker Image') {
+        stage('Push Image') {
             steps {
                 withCredentials([usernamePassword(
                     credentialsId: 'dockerhub-creds',
@@ -37,6 +42,7 @@ pipeline {
         }
 
         stage('Deploy Kubernetes') {
+        stage('Deploy') {
             steps {
                 sh '''
                 kubectl set image deployment/devops-app \
